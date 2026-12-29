@@ -1,11 +1,15 @@
+
 from brain.memory import JarvisMemory
-from computer.control import open_website, open_application
+from computer.control import open_website
 from phone.app_launcher import AndroidAppLauncher
+
+
 class JarvisCommands:
 
     def __init__(self):
         self.memory = JarvisMemory()
-self.andtoid=AndroidAppLauncher()
+        self.android = AndroidAppLauncher()
+
     def execute(self, command):
         command = command.lower().strip()
 
@@ -34,8 +38,9 @@ self.andtoid=AndroidAppLauncher()
             )
             return "Searching the web, sir."
 
-        elif command == "open youtube":
-            return open_website("https://youtube.com")
+        elif command.startswith("open "):
+            app_name = command.replace("open ", "", 1).strip()
+            return self.android.open_app(app_name)
 
         elif command == "help":
             return """
@@ -46,8 +51,12 @@ recall favourite app
 forget favourite app
 search Python programming
 open youtube
+open chrome
+open gmail
+open maps
+open settings
+help
 """
 
         else:
             return "Command not recognised. Try help."
-
