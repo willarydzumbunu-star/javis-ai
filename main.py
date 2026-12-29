@@ -1,15 +1,16 @@
+
 from brain.intelligence import JarvisBrain
+from brain.commands import JarvisCommands
 from voice.listen import listen
 from voice.speak import speak
 
 def start_jarvis():
-    print("==============================")
-    print("       JARVIS AI ONLINE")
-    print("==============================")
-
-    speak("Hello sir. JARVIS is online.")
+    print("JARVIS AI ONLINE")
 
     brain = JarvisBrain()
+    commands = JarvisCommands()
+
+    speak("Hello sir. All systems are ready.")
 
     while True:
         command = listen()
@@ -18,17 +19,24 @@ def start_jarvis():
             continue
 
         if command.lower() in ["exit", "quit", "goodbye"]:
-            speak("Goodbye sir. Signing off.")
+            speak("Goodbye sir.")
             break
 
         try:
-            answer = brain.think(command)
+            if command.lower().startswith(
+                ("remember ", "recall ", "forget ",
+                 "search ", "open youtube", "help")
+            ):
+                answer = commands.execute(command)
+            else:
+                answer = brain.think(command)
+
             print("JARVIS:", answer)
             speak(answer)
 
         except Exception as error:
             print("JARVIS error:", error)
-            speak("I encountered a problem. Please try again.")
+            speak("I encountered a problem, sir.")
 
 if __name__ == "__main__":
     start_jarvis()
