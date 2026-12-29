@@ -64,6 +64,22 @@ jobs:
           if [ ! -f buildozer.spec ]; then
             buildozer init
           fi
+          python3 - << 'PY'
+          import re
+          text = open('buildozer.spec').read()
+          settings = {
+              'android.api': '35',
+              'android.build_tools_version': '35.0.0',
+          }
+          for key, value in settings.items():
+              pattern = rf'^#?\s*{re.escape(key)}\s*=.*$'
+              if re.search(pattern, text, flags=re.M):
+                  text = re.sub(pattern, f'{key} = {value}', text, flags=re.M)
+              else:
+                  text = text.replace('[app]', f'[app]\n{key} = {value}', 1)
+          open('buildozer.spec', 'w').write(text)
+          print(open('buildozer.spec').read())
+          PY
 
       - name: Build JARVIS APK
         run: |
