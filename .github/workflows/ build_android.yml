@@ -51,13 +51,15 @@ jobs:
         run: |
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" \
+            "platforms;android-33" \
             "platforms;android-35" \
+            "build-tools;34.0.0" \
             "build-tools;35.0.0"
 
       - name: Install Buildozer
         run: |
           python -m pip install --upgrade pip setuptools wheel
-          pip install buildozer cython
+          pip install "buildozer==1.5.0" "cython<3.1"
 
       - name: Create Buildozer configuration
         run: |
@@ -68,8 +70,11 @@ jobs:
           import re
           text = open('buildozer.spec').read()
           settings = {
-              'android.api': '35',
-              'android.build_tools_version': '35.0.0',
+              'android.api': '33',
+              'android.minapi': '21',
+              'android.ndk': '25b',
+              'android.build_tools_version': '34.0.0',
+              'p4a.branch': 'v2024.01.21',
           }
           for key, value in settings.items():
               pattern = rf'^#?\s*{re.escape(key)}\s*=.*$'
@@ -78,8 +83,8 @@ jobs:
               else:
                   text = text.replace('[app]', f'[app]\n{key} = {value}', 1)
           open('buildozer.spec', 'w').write(text)
-          print(open('buildozer.spec').read())
           PY
+          grep -E "android.api|build_tools|p4a.branch" buildozer.spec
 
       - name: Build JARVIS APK
         run: |
