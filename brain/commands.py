@@ -5,7 +5,7 @@ class JarvisCommands:
 
     def __init__(self):
         self.memory = JarvisMemory()
-
+self.andtoid=AndroidAppLauncher()
     def execute(self, command):
         command = command.lower().strip()
 
