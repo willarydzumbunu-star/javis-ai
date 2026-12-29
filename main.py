@@ -1,60 +1,34 @@
-from datetime import datetime
+from brain.intelligence import JarvisBrain
+from voice.listen import listen
+from voice.speak import speak
 
-class Jarvis:
-    def __init__(self):
-        self.name = "JARVIS"
-        print("\n================================")
-        print("       J.A.R.V.I.S AI")
-        print("================================")
-        print("Systems online.")
-        print("Hello, sir. How may I assist you?")
-        print("Type 'help' to see my abilities.\n")
+def start_jarvis():
+    print("==============================")
+    print("       JARVIS AI ONLINE")
+    print("==============================")
 
-    def respond(self, command):
-        command = command.lower().strip()
+    speak("Hello sir. JARVIS is online.")
 
-        if command in ["hello", "hi", "hey"]:
-            return "Hello sir. Good to see you."
+    brain = JarvisBrain()
 
-        elif "time" in command:
-            return "The current time is " + datetime.now().strftime("%H:%M")
+    while True:
+        command = listen()
 
-        elif "date" in command:
-            return "Today is " + datetime.now().strftime("%A, %d %B %Y")
+        if not command:
+            continue
 
-        elif "your name" in command:
-            return "I am JARVIS, your personal AI assistant."
+        if command.lower() in ["exit", "quit", "goodbye"]:
+            speak("Goodbye sir. Signing off.")
+            break
 
-        elif command == "help":
-            return """
-My current abilities:
-1. Greetings
-2. Tell the time
-3. Tell the date
-4. Introduce myself
-5. End conversation
-More features coming soon!
-"""
+        try:
+            answer = brain.think(command)
+            print("JARVIS:", answer)
+            speak(answer)
 
-        elif command in ["exit", "quit", "shutdown"]:
-            return "Goodbye sir. JARVIS signing off."
-
-        else:
-            return "I don't have that ability yet, sir."
-
-    def start(self):
-        while True:
-            command = input("YOU: ")
-
-            answer = self.respond(command)
-            print("\nJARVIS:", answer, "\n")
-
-            if command.lower().strip() in [
-                "exit", "quit", "shutdown"
-            ]:
-                break
-
+        except Exception as error:
+            print("JARVIS error:", error)
+            speak("I encountered a problem. Please try again.")
 
 if __name__ == "__main__":
-    assistant = Jarvis()
-    assistant.start()
+    start_jarvis()
