@@ -1,6 +1,5 @@
+kivy
 openai
+requests
 SpeechRecognition
-PyAudio
-pyttsx3
-pyautogui
 psutil
