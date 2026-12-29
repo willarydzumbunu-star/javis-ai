@@ -1,6 +1,6 @@
 from brain.memory import JarvisMemory
 from computer.control import open_website, open_application
-
+from phone.app_launcher import AndroidAppLauncher
 class JarvisCommands:
 
     def __init__(self):
