@@ -1,29 +1,45 @@
+
 import subprocess
 
 class AndroidControl:
 
     def __init__(self):
-        self.device = "127.0.0.1:5555"
+        pass
 
-    def connect(self):
-        result = subprocess.run(
-            ["adb", "connect", self.device],
-            capture_output=True,
-            text=True
-        )
-        return result.stdout or result.stderr
+    def run_adb(self, command):
+        try:
+            result = subprocess.run(
+                ["adb"] + command,
+                capture_output=True,
+                text=True,
+                timeout=15
+            )
 
-    def open_app(self, package):
-        return subprocess.run(
-            ["adb", "shell", "monkey", "-p", package, "1"],
-            capture_output=True,
-            text=True
-        ).stdout
+            if result.returncode != 0:
+                return result.stderr.strip()
+
+            return result.stdout.strip()
+
+        except FileNotFoundError:
+            return "ADB is not installed."
+
+        except subprocess.TimeoutExpired:
+            return "Phone connection timed out."
+
+    def list_devices(self):
+        return self.run_adb(["devices"])
 
     def get_battery(self):
-        result = subprocess.run(
-            ["adb", "shell", "dumpsys", "battery"],
-            capture_output=True,
-            text=True
-        )
-        return result.stdout
+        return self.run_adb([
+            "shell", "dumpsys", "battery"
+        ])
+
+    def get_model(self):
+        return self.run_adb([
+            "shell", "getprop", "ro.product.model"
+        ])
+
+    def get_android_version(self):
+        return self.run_adb([
+            "shell", "getprop", "ro.build.version.release"
+        ])
