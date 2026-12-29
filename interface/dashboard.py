@@ -1,56 +1,76 @@
+
 import tkinter as tk
-from tkinter import ttk
+from datetime import datetime
 
 class JarvisDashboard:
+
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("JARVIS AI")
-        self.root.geometry("900x600")
+        self.root.title("J.A.R.V.I.S")
+        self.root.geometry("950x650")
         self.root.configure(bg="#07111f")
 
-        title = tk.Label(
+        self.title = tk.Label(
             self.root,
             text="J.A.R.V.I.S",
-            font=("Arial", 32, "bold"),
+            font=("Arial", 36, "bold"),
             fg="#00bfff",
             bg="#07111f"
         )
-        title.pack(pady=30)
+        self.title.pack(pady=30)
 
-        status = tk.Label(
+        self.status = tk.Label(
             self.root,
             text="SYSTEM STATUS: ONLINE",
-            font=("Arial", 14),
             fg="#00ffcc",
-            bg="#07111f"
+            bg="#07111f",
+            font=("Arial", 15)
         )
-        status.pack()
+        self.status.pack()
+
+        self.clock = tk.Label(
+            self.root,
+            fg="white",
+            bg="#07111f",
+            font=("Arial", 18)
+        )
+        self.clock.pack(pady=20)
 
         self.output = tk.Label(
             self.root,
-            text="Good evening, sir. How may I assist?",
-            font=("Arial", 14),
+            text="GOOD EVENING, SIR.\nAWAITING YOUR COMMAND.",
             fg="white",
-            bg="#07111f"
+            bg="#07111f",
+            font=("Arial", 16),
+            justify="center"
         )
-        self.output.pack(pady=50)
+        self.output.pack(pady=40)
 
-        button = tk.Button(
+        self.button = tk.Button(
             self.root,
             text="ACTIVATE JARVIS",
-            font=("Arial", 14, "bold"),
+            command=self.activate,
             bg="#003b60",
             fg="white",
-            command=self.activate
+            font=("Arial", 14, "bold"),
+            padx=30,
+            pady=15
         )
-        button.pack(pady=20)
+        self.button.pack()
 
+        self.update_clock()
         self.root.mainloop()
 
     def activate(self):
         self.output.config(
-            text="JARVIS is ready for your commands."
+            text="JARVIS READY.\nAWAITING INSTRUCTIONS."
         )
+
+    def update_clock(self):
+        now = datetime.now().strftime("%H:%M:%S")
+        self.clock.config(text="LOCAL TIME: " + now)
+        self.root.after(1000, self.update_clock)
+
 
 if __name__ == "__main__":
     JarvisDashboard()
