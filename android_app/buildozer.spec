@@ -6,9 +6,12 @@ package.domain = com.willary
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0
-requirements = python3,kivy
+
+requirements = python3,kivy,requests,openai
+
 orientation = portrait
 fullscreen = 0
+
 android.api = 35
 android.minapi = 23
 android.archs = arm64-v8a
