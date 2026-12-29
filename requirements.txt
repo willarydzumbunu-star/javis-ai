@@ -1,4 +1,6 @@
+
 openai
 SpeechRecognition
 PyAudio
 pyttsx3
+pyautogui
