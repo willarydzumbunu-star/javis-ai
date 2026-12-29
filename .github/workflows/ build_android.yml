@@ -74,6 +74,7 @@ jobs:
               'android.minapi': '21',
               'android.ndk': '25b',
               'android.build_tools_version': '34.0.0',
+              'android.accept_sdk_license': 'True',
               'p4a.branch': 'v2024.01.21',
           }
           for key, value in settings.items():
@@ -84,11 +85,11 @@ jobs:
                   text = text.replace('[app]', f'[app]\n{key} = {value}', 1)
           open('buildozer.spec', 'w').write(text)
           PY
-          grep -E "android.api|build_tools|p4a.branch" buildozer.spec
+          grep -E "android.api|build_tools|p4a.branch|accept_sdk" buildozer.spec
 
       - name: Build JARVIS APK
         run: |
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
